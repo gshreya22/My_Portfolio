@@ -280,42 +280,31 @@ body{font-size:16px}
     overflow: hidden;
 }
 
-.hero > .wrap {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    align-items: center !important;
-    gap: 50px !important;
+
+.hero .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
 }
 
-/* Introduction on left */
-.hero > .wrap > div:first-child {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    text-align: left;
-    z-index: 2;
+.hero-content {
+    grid-column: 1;
 }
 
-/* Profile image on right */
-.hero .photo {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    justify-self: center;
-    align-self: center;
-    width: min(100%, 440px) !important;
-    height: auto !important;
-    position: relative;
-    margin: 0 !important;
-    z-index: 1;
+.profile-showcase {
+    grid-column: 2;
 }
 
-.hero .photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 50%;
+@media (max-width: 768px) {
+    .hero .wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content,
+    .profile-showcase {
+        grid-column: 1;
+    }
 }
 
 /* Mobile responsive */
