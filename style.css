@@ -272,3 +272,83 @@ body{font-size:16px}
 }
 @media(max-width:380px){.logo .lt{font-size:.92rem}.chip.c3{top:52%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* FIX PROFILE IMAGE SHOWCASE */
+
+.hero > .wrap {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Profile image container */
+.hero .photo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 480px;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Profile image */
+.hero .photo img {
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 50%;
+    border: 6px solid #0e0c12;
+    z-index: 1;
+}
+
+/* Make golden ring circular */
+.hero .photo::before {
+    content: "";
+    position: absolute;
+    width: calc(100% + 24px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    inset: auto;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid rgba(230,189,120,.6);
+    border-radius: 50%;
+    animation: none;
+}
+
+/* Floating labels */
+.hero .photo .chip,
+.hero .photo .role {
+    z-index: 3;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .hero > .wrap {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero .photo {
+        grid-column: 1;
+        grid-row: 1;
+        max-width: 320px;
+    }
+
+    .hero .photo img {
+        max-width: 300px;
+    }
+}
+
