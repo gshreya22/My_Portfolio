@@ -383,3 +383,48 @@ body{font-size:16px}
         font-size: 18px;
     }
 }
+
+/* FIX: Main sections layout */
+
+main {
+    display: block !important;
+    width: 100% !important;
+}
+
+main > section {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    float: none !important;
+    clear: both;
+}
+
+main > section > .wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1160px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Section headings */
+.head.center {
+    display: block !important;
+    width: 100%;
+    text-align: center;
+}
+
+.head.center h2 {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    main > section > .wrap {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
+
